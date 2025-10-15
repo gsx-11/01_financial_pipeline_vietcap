@@ -1,0 +1,16 @@
+symbol,name,exchange,sector,industry,market_cap,listing_date
+VIC,Vingroup JSC,HOSE,Real Estate,Real Estate Development,45000000000000,2007-01-01
+VHM,Vinhomes JSC,HOSE,Real Estate,Real Estate Development,35000000000000,2018-05-01
+VCB,Vietcombank,HOSE,Financial Services,Banking,50000000000000,2009-01-01
+FPT,FPT Corporation,HOSE,Technology,Software & Services,20000000000000,2006-01-01
+MSN,Masan Group,HOSE,Consumer Goods,Food & Beverage,25000000000000,2009-01-01
+HPG,Hoa Phat Group,HOSE,Industrial,Steel,30000000000000,2007-01-01
+TCB,Techcombank,HOSE,Financial Services,Banking,40000000000000,2018-01-01
+VRE,Vincom Retail,HOSE,Real Estate,Real Estate Investment,15000000000000,2017-01-01
+MWG,The Gioi Di Dong,HOSE,Consumer Discretionary,Retail,12000000000000,2014-01-01
+PLX,Petrolimex,HOSE,Energy,Oil & Gas,18000000000000,2011-01-01
+VNM,Vinamilk,HOSE,Consumer Goods,Dairy,22000000000000,2006-01-01
+GAS,PetroVietnam Gas,HOSE,Energy,Oil & Gas,28000000000000,2012-01-01
+SAB,Sabeco,HOSE,Consumer Goods,Beverages,16000000000000,2016-01-01
+VJC,VietJet Air,HOSE,Transportation,Airlines,14000000000000,2017-01-01
+ACB,Asia Commercial Bank,HOSE,Financial Services,Banking,13000000000000,2020-01-01

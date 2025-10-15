@@ -1,0 +1,162 @@
+# Serverless Framework configuration for Vietnamese Stock Market API
+
+service: vietnam-stock-api
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: python3.9
+  region: ap-southeast-1
+  stage: ${opt:stage, 'dev'}
+  timeout: 30
+  memorySize: 1024
+  
+  environment:
+    DATABASE_URL: ${env:DATABASE_URL}
+    S3_BUCKET: ${self:service}-${self:provider.stage}-data
+    TABLE_NAME: ${self:service}-${self:provider.stage}-cache
+    
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - s3:GetObject
+        - s3:PutObject
+        - s3:DeleteObject
+      Resource: 
+        - arn:aws:s3:::${self:service}-${self:provider.stage}-data/*
+    - Effect: Allow
+      Action:
+        - dynamodb:GetItem
+        - dynamodb:PutItem
+        - dynamodb:UpdateItem
+        - dynamodb:DeleteItem
+        - dynamodb:Query
+        - dynamodb:Scan
+      Resource:
+        - arn:aws:dynamodb:${self:provider.region}:*:table/${self:service}-${self:provider.stage}-cache
+
+functions:
+  api:
+    handler: lambda_function.lambda_handler
+    events:
+      - http:
+          path: /{proxy+}
+          method: ANY
+          cors: true
+      - http:
+          path: /
+          method: ANY
+          cors: true
+
+  dailyUpdate:
+    handler: lambda_function.daily_update_handler
+    events:
+      - schedule:
+          rate: cron(0 6 * * ? *)  # Run at 6 AM UTC daily
+          enabled: true
+    environment:
+      UPDATE_TYPE: daily
+
+  technicalUpdate:
+    handler: lambda_function.technical_update_handler
+    events:
+      - schedule:
+          rate: cron(0 7 * * ? *)  # Run at 7 AM UTC daily
+          enabled: true
+    environment:
+      UPDATE_TYPE: technical
+
+plugins:
+  - serverless-python-requirements
+  - serverless-offline
+
+custom:
+  pythonRequirements:
+    dockerizePip: true
+    pipCmdExtraArgs:
+      - --no-cache-dir
+    layer:
+      name: ${self:service}-${self:provider.stage}-deps
+      description: Dependencies for Vietnam Stock API
+      compatibleRuntimes:
+        - python3.9
+      retain: false
+
+  serverless-offline:
+    httpPort: 3000
+    host: 0.0.0.0
+
+resources:
+  Resources:
+    # S3 Bucket for data storage
+    DataBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: ${self:service}-${self:provider.stage}-data
+        VersioningConfiguration:
+          Status: Enabled
+        LifecycleConfiguration:
+          Rules:
+            - Id: DeleteOldVersions
+              Status: Enabled
+              NoncurrentVersionExpirationInDays: 30
+        PublicAccessBlockConfiguration:
+          BlockPublicAcls: true
+          BlockPublicPolicy: true
+          IgnorePublicAcls: true
+          RestrictPublicBuckets: true
+
+    # DynamoDB table for caching
+    CacheTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:service}-${self:provider.stage}-cache
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+          - AttributeName: ttl
+            AttributeType: N
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
+        TimeToLiveSpecification:
+          AttributeName: ttl
+          Enabled: true
+        PointInTimeRecoverySpecification:
+          PointInTimeRecoveryEnabled: true
+
+    # CloudWatch Log Group
+    LogGroup:
+      Type: AWS::Logs::LogGroup
+      Properties:
+        LogGroupName: /aws/lambda/${self:service}-${self:provider.stage}-api
+        RetentionInDays: 14
+
+  Outputs:
+    ApiGatewayRestApiId:
+      Value:
+        Ref: ApiGatewayRestApi
+      Export:
+        Name: ${self:service}-${self:provider.stage}-api-id
+
+    ApiGatewayRestApiRootResourceId:
+      Value:
+        Fn::GetAtt:
+          - ApiGatewayRestApi
+          - RootResourceId
+      Export:
+        Name: ${self:service}-${self:provider.stage}-api-root-id
+
+    DataBucketName:
+      Value:
+        Ref: DataBucket
+      Export:
+        Name: ${self:service}-${self:provider.stage}-bucket-name
+
+    CacheTableName:
+      Value:
+        Ref: CacheTable
+      Export:
+        Name: ${self:service}-${self:provider.stage}-table-name

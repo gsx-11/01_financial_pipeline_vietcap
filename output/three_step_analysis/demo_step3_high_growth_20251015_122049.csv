@@ -1,0 +1,7 @@
+symbol,sector,health_score,roe,net_margin,pe_ratio,pb_ratio,margin_of_safety,avg_earnings_growth,avg_revenue_growth,growth_consistency,fundamental_score,value_score,growth_score,investment_score,recommendation,step1_status,step2_status,step3_status
+FPT,Technology,88.5,28.5,12.8,14.2,2.8,23.5,22.1,18.5,0.85,85.125,42.03333333333333,84.01,71.863,BUY,PASSED,PASSED,PASSED
+MWG,Retail,82.1,24.8,9.8,13.8,2.2,20.8,19.8,22.1,0.82,74.825,45.03333333333333,,,HOLD,PASSED,PASSED,PASSED
+DIG,Real Estate,72.3,18.5,7.2,12.5,1.8,15.6,12.1,8.5,0.65,55.075,44.05,,,HOLD,PASSED,PASSED,PASSED
+VIC,Real Estate,84.5,25.8,10.5,15.2,2.1,17.3,21.2,16.8,0.79,74.575,39.266666666666666,,,HOLD,PASSED,PASSED,PASSED
+MSN,Food & Beverage,87.3,27.5,13.2,14.8,2.6,19.1,23.1,19.5,0.84,83.575,37.266666666666666,,,HOLD,PASSED,PASSED,PASSED
+VNM,Food & Beverage,85.0,26.2,11.2,16.1,2.5,17.9,15.8,12.3,0.78,75.60000000000001,34.71666666666666,,,HOLD,PASSED,PASSED,PASSED
